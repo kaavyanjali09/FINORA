@@ -1,0 +1,1966 @@
+/* =================================
+   FINORA - PREMIUM UI REDESIGN
+================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --bg: #0b1020;
+    --surface: #141c30;
+    --surface-light: #1c2740;
+    --primary: #8b5cf6;
+    --secondary: #6366f1;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --border: rgba(255,255,255,0.08);
+    --green: #34d399;
+    --red: #fb7185;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    width: 450px;
+    height: 450px;
+    background: #6d28d9;
+    filter: blur(170px);
+    opacity: 0.16;
+    top: -150px;
+    right: -100px;
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* BRAND */
+
+.login-container {
+    width: 100%;
+    max-width: 1200px;
+    margin: auto;
+    padding: 35px 22px;
+    text-align: center;
+}
+
+.login-container > h1 {
+    font-size: 38px;
+    font-weight: 800;
+    letter-spacing: 5px;
+    background: linear-gradient(90deg,#a78bfa,#6366f1);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.login-container > p {
+    color: var(--muted);
+    margin: 10px 0 30px;
+}
+
+/* LOGIN / SIGNUP */
+
+.login-box {
+    background: rgba(20,28,48,0.88);
+    backdrop-filter: blur(18px);
+    border: 1px solid var(--border);
+    width: 100%;
+    max-width: 430px;
+    margin: 30px auto;
+    padding: 35px;
+    border-radius: 22px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    text-align: left;
+    animation: fadeUp .7s ease both;
+}
+
+.login-box h2 {
+    text-align: center;
+    margin-bottom: 12px;
+}
+
+.login-box > p {
+    text-align: center;
+    color: var(--muted);
+    margin-bottom: 25px;
+}
+
+/* INPUTS */
+
+label {
+    display: block;
+    margin: 17px 0 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #cbd5e1;
+}
+
+input, select {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    outline: none;
+    background: #0f172a;
+    color: white;
+    font-size: 14px;
+    transition: .3s ease;
+}
+
+input:focus, select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px rgba(139,92,246,.15);
+}
+
+/* BUTTONS */
+
+button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 20px;
+    border: none;
+    border-radius: 11px;
+    background: linear-gradient(110deg,#7c3aed,#6366f1);
+    color: white;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .3s ease;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(124,58,237,.3);
+    filter: brightness(1.12);
+}
+
+button:active {
+    transform: scale(.97);
+}
+
+.signup {
+    color: var(--muted);
+    margin-top: 25px;
+    font-size: 13px;
+}
+
+.signup a {
+    color: #a78bfa;
+    text-decoration: none;
+    font-weight: 700;
+}
+
+/* DASHBOARD */
+
+#dashboardPage {
+    width: 100%;
+    max-width: 1100px;
+    margin: 30px auto;
+    padding: 20px;
+    text-align: left;
+    animation: fadeUp .6s ease both;
+}
+
+/* HEADER */
+
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.dashboard-header h2 {
+    font-size: 26px;
+    font-weight: 800;
+}
+
+.dashboard-header p {
+    color: var(--muted);
+    margin-top: 9px;
+    font-size: 14px;
+}
+
+.logout-btn {
+    width: auto;
+    margin: 0;
+    padding: 12px 22px;
+    background: rgba(251,113,133,.12);
+    color: #fb7185;
+    border: 1px solid rgba(251,113,133,.2);
+}
+
+.logout-btn:hover {
+    background: #fb7185;
+    color: white;
+}
+
+/* DASHBOARD CARDS */
+
+.dashboard-cards {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.card {
+    position: relative;
+    overflow: hidden;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 26px;
+    border-radius: 19px;
+    transition: .35s ease;
+    animation: fadeUp .7s ease both;
+}
+
+.card:nth-child(2) {
+    animation-delay: .12s;
+}
+
+.card:nth-child(3) {
+    animation-delay: .24s;
+}
+
+.card:hover {
+    transform: translateY(-7px);
+    border-color: rgba(167,139,250,.5);
+    box-shadow: 0 15px 35px rgba(0,0,0,.25);
+}
+
+.card p {
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.card h2 {
+    font-size: 27px;
+    margin: 17px 0;
+    overflow-wrap: anywhere;
+}
+
+.card span {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.balance-card {
+    background: linear-gradient(135deg,#6d28d9,#4f46e5);
+    border: none;
+}
+
+.balance-card p,
+.balance-card h2,
+.balance-card span {
+    color: white;
+}
+
+/* CHARTS */
+
+.chart-section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 25px;
+    margin: 25px 0;
+    border-radius: 19px;
+    transition: .3s;
+    animation: fadeUp .8s ease both;
+}
+
+.chart-section:hover {
+    border-color: rgba(139,92,246,.4);
+}
+
+.chart-section h2 {
+    color: var(--text);
+    font-size: 18px;
+    margin-bottom: 22px;
+}
+
+.chart-section canvas {
+    width: 100% !important;
+    height: 260px !important;
+}
+
+/* TRANSACTIONS */
+
+.transactions-section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 25px;
+    border-radius: 19px;
+    margin-top: 28px;
+}
+
+.transactions-section h3 {
+    color: var(--text);
+}
+
+.transactions-section p {
+    color: var(--muted);
+    margin-top: 8px;
+    font-size: 13px;
+}
+
+.transaction-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.add-btn {
+    width: auto;
+    margin: 0;
+    padding: 12px 19px;
+}
+
+/* FORMS */
+
+#transactionForm,
+#editTransactionForm {
+    background: var(--surface-light);
+    border: 1px solid var(--border);
+    padding: 24px;
+    border-radius: 15px;
+    margin: 20px 0;
+    animation: fadeUp .4s ease both;
+}
+
+#transactionForm h3,
+#editTransactionForm h3 {
+    margin-bottom: 15px;
+    color: white;
+}
+
+/* EMPTY STATE */
+
+.empty-state {
+    text-align: center;
+    padding: 45px 10px;
+}
+
+.empty-state h2 {
+    font-size: 40px;
+}
+
+.empty-state h3 {
+    margin-top: 15px;
+}
+
+/* TRANSACTION ITEM */
+
+.transaction-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 20px 5px;
+    border-bottom: 1px solid var(--border);
+    transition: .25s ease;
+    animation: fadeUp .4s ease both;
+}
+
+.transaction-item:hover {
+    background: rgba(139,92,246,.06);
+    padding-left: 12px;
+    padding-right: 12px;
+    border-radius: 10px;
+}
+
+.transaction-item h3 {
+    font-size: 15px;
+    color: var(--text);
+}
+
+.transaction-item p {
+    color: #a78bfa;
+}
+
+.transaction-item small {
+    display: block;
+    color: var(--muted);
+    margin-top: 7px;
+}
+
+/* ACTION BUTTONS */
+
+.transaction-actions {
+    display: flex;
+    gap: 8px;
+    justify-content: flex-end;
+    margin-top: 10px;
+}
+
+.transaction-actions button {
+    width: auto;
+    margin: 0;
+    padding: 8px 13px;
+    font-size: 12px;
+}
+
+.edit-btn {
+    background: rgba(99,102,241,.15);
+    color: #a5b4fc;
+}
+
+.delete-btn {
+    background: rgba(251,113,133,.12);
+    color: #fb7185;
+}
+
+.edit-btn:hover,
+.delete-btn:hover {
+    transform: translateY(-2px);
+}
+
+/* ANIMATIONS */
+
+@keyframes bubbleFloat {
+    0% {
+        transform: translate3d(0,0,0) scale(0,8);
+        opacity:0.65;
+    }
+    50%{
+        transform: translate3d(35px,-50vh,0) scale(1.1);
+         opacity: 0.9;
+    }
+100%{
+        opacity: 0;
+        transform: translate3d(-25px,-110vh,0) scale(1.2);
+    }
+}
+
+/* RESPONSIVE */
+
+@media(max-width:750px) {
+    .dashboard-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-header h2 {
+        font-size: 21px;
+    }
+
+    .card h2 {
+        font-size: 25px;
+    }
+}
+
+@media(max-width:500px) {
+    .login-container {
+        padding: 22px 12px;
+    }
+
+    #dashboardPage {
+        padding: 12px;
+        margin: 10px auto;
+    }
+
+    .login-box {
+        padding: 25px 20px;
+    }
+
+    .dashboard-header {
+        align-items: flex-start;
+    }
+
+    .transaction-header {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .add-btn {
+        width: 100%;
+    }
+
+    .transactions-section {
+        padding: 17px;
+    }
+
+    .chart-section {
+        padding: 17px;
+    }
+
+    .transaction-item {
+        flex-wrap: wrap;
+    }
+
+    .transaction-actions {
+        justify-content: flex-start;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+}
+/* =====================================
+   FINORA - PREMIUM ANIMATIONS
+===================================== */
+
+/* Page entrance */
+
+@keyframes finoraFadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(22px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Soft fade */
+
+@keyframes finoraFade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* Dashboard cards */
+
+.summary-card,
+.report-card,
+.chart-card {
+    animation: finoraFadeUp 0.7s ease both;
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease,
+        border-color 0.3s ease;
+}
+
+.summary-card:nth-child(2),
+.report-card:nth-child(2) {
+    animation-delay: 0.12s;
+}
+
+.summary-card:nth-child(3),
+.report-card:nth-child(3) {
+    animation-delay: 0.24s;
+}
+
+/* Hover effects */
+
+.summary-card:hover,
+.report-card:hover,
+.chart-card:hover,
+.report-chart-card:hover,
+.report-category-card:hover,
+.report-transactions-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(167, 139, 250, 0.45);
+    box-shadow: 0 12px 30px rgba(100, 70, 180, 0.13);
+}
+
+/* Buttons */
+
+button {
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        opacity 0.25s ease;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 7px 18px rgba(139, 92, 246, 0.2);
+}
+
+button:active {
+    transform: scale(0.97);
+}
+
+/* Report sections */
+
+.report-header,
+.report-filter,
+.report-chart-card,
+.report-category-card,
+.report-transactions-card {
+    animation: finoraFadeUp 0.7s ease both;
+}
+
+/* Transaction items */
+
+.transaction-item {
+    animation: finoraFade 0.45s ease both;
+    transition: background 0.25s ease;
+}
+
+.transaction-item:hover {
+    background: rgba(167, 139, 250, 0.09);
+}
+
+/* Navigation */
+
+.main-navigation a {
+    transition:
+        color 0.25s ease,
+        background 0.25s ease;
+}
+
+.main-navigation a:hover {
+    color: #b9a5ff;
+}
+
+/* Input focus */
+
+input,
+select,
+textarea {
+    transition:
+        border-color 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: #9b7cf5;
+    box-shadow: 0 0 0 3px rgba(155, 124, 245, 0.13);
+    outline: none;
+}
+
+/* Respect reduced motion preference */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+/* =====================================
+   FINORA - WORKING PREMIUM ANIMATIONS
+===================================== */
+
+@keyframes finoraEnter {
+    from {
+        opacity: 0;
+        transform: translateY(28px) scale(0.985);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes finoraCard {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Page entrance */
+.finora-enter {
+    animation: finoraEnter 0.75s ease both;
+}
+
+/* Dashboard cards */
+.dashboard-cards .card {
+    animation: finoraCard 0.8s ease both;
+}
+
+.dashboard-cards .card:nth-child(2) {
+    animation-delay: 0.15s;
+}
+
+.dashboard-cards .card:nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+/* Dashboard sections */
+.chart-section,
+.transactions-section {
+    animation: finoraCard 0.9s ease both;
+}
+
+/* Transaction entrance */
+.transaction-item {
+    animation: finoraEnter 0.5s ease both;
+}
+
+/* Card hover */
+.card:hover,
+.chart-section:hover,
+.transactions-section:hover {
+    transform: translateY(-6px);
+    border-color: rgba(167, 139, 250, 0.6);
+    box-shadow: 0 15px 35px rgba(139, 92, 246, 0.15);
+}
+
+/* Buttons */
+button {
+    transition: all 0.3s ease;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 22px rgba(139, 92, 246, 0.35);
+}
+
+/* Form entrance */
+#addTransactionForm.finora-enter,
+#editTransactionForm.finora-enter {
+    animation: finoraEnter 0.5s ease both;
+}
+
+/* Reduced motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+    .finora-enter,
+    .dashboard-cards .card,
+    .chart-section,
+    .transactions-section,
+    .transaction-item {
+        animation: none !important;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+    }
+}
+/* =====================================
+   FINORA - LOGIN & DASHBOARD LOADER
+===================================== */
+
+#finoraLoader {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 18px;
+    background: rgba(7, 11, 27, 0.97);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.45s ease, visibility 0.45s ease;
+}
+
+#finoraLoader.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.finora-loader-logo {
+    font-size: 34px;
+    font-weight: 800;
+    letter-spacing: 6px;
+    background: linear-gradient(90deg, #c4b5fd, #6366f1);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    animation: finoraLogoPulse 1.5s ease-in-out infinite;
+}
+
+.finora-spinner {
+    width: 42px;
+    height: 42px;
+    border: 4px solid rgba(167, 139, 250, 0.2);
+    border-top-color: #a78bfa;
+    border-radius: 50%;
+    animation: finoraSpin 0.8s linear infinite;
+}
+
+.finora-loader-text {
+    color: #cbd5e1;
+    font-size: 13px;
+    letter-spacing: 1px;
+    animation: finoraTextPulse 1.2s ease-in-out infinite;
+}
+
+@keyframes finoraSpin {
+    to { transform: rotate(360deg); }
+}
+
+@keyframes finoraLogoPulse {
+    0%, 100% { opacity: 0.65; transform: scale(0.97); }
+    50% { opacity: 1; transform: scale(1.04); }
+}
+
+@keyframes finoraTextPulse {
+    0%, 100% { opacity: 0.5; }
+    50% { opacity: 1; }
+}
+
+/* Login button spinner */
+
+.finora-button-spinner {
+    display: inline-block;
+    width: 15px;
+    height: 15px;
+    margin-right: 9px;
+    vertical-align: middle;
+    border: 2px solid rgba(255,255,255,0.35);
+    border-top-color: white;
+    border-radius: 50%;
+    animation: finoraSpin 0.7s linear infinite;
+}
+
+button:disabled {
+    opacity: 0.75;
+    cursor: wait;
+    transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #finoraLoader,
+    .finora-loader-logo,
+    .finora-spinner,
+    .finora-loader-text,
+    .finora-button-spinner {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+/* =====================================
+   FINORA - DASHBOARD ENTRANCE ANIMATION
+===================================== */
+
+@keyframes finoraCardEntrance {
+    from {
+        opacity: 0;
+        transform: translateY(28px) scale(0.97);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes finoraSectionEntrance {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Summary cards - one by one */
+
+#dashboardPage.finora-dashboard-animate .dashboard-cards .card {
+    opacity: 0;
+    animation: finoraCardEntrance 0.65s ease forwards;
+}
+
+#dashboardPage.finora-dashboard-animate .dashboard-cards .card:nth-child(1) {
+    animation-delay: 0.10s;
+}
+
+#dashboardPage.finora-dashboard-animate .dashboard-cards .card:nth-child(2) {
+    animation-delay: 0.25s;
+}
+
+#dashboardPage.finora-dashboard-animate .dashboard-cards .card:nth-child(3) {
+    animation-delay: 0.40s;
+}
+
+/* Charts */
+
+#dashboardPage.finora-dashboard-animate .chart-section {
+    opacity: 0;
+    animation: finoraSectionEntrance 0.75s ease 0.55s forwards;
+}
+
+/* Transactions */
+
+#dashboardPage.finora-dashboard-animate .transactions-section {
+    opacity: 0;
+    animation: finoraSectionEntrance 0.75s ease 0.75s forwards;
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    #dashboardPage.finora-dashboard-animate .dashboard-cards .card,
+    #dashboardPage.finora-dashboard-animate .chart-section,
+    #dashboardPage.finora-dashboard-animate .transactions-section {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+    }
+}
+/* =====================================
+   FINORA - FIXED BOTTOM NAVIGATION
+===================================== */
+
+#dashboardPage {
+    padding-bottom: 95px;
+}
+
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    min-height: 76px;
+    padding: 10px 8px calc(10px + env(safe-area-inset-bottom));
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    background: rgba(15, 19, 40, 0.96);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-top: 1px solid rgba(167, 139, 250, 0.2);
+    z-index: 999;
+}
+
+.nav-item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    border: none;
+    background: transparent;
+    color: #9298b5;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.nav-icon {
+    font-size: 23px;
+    line-height: 1;
+    transition: transform 0.25s ease;
+}
+
+.nav-item.active {
+    color: #b9a5ff;
+}
+
+.nav-item.active .nav-icon {
+    transform: translateY(-3px) scale(1.12);
+}
+
+.nav-item:active {
+    transform: scale(0.92);
+}
+
+@media (min-width: 768px) {
+    .bottom-nav {
+        left: 50%;
+        transform: translateX(-50%);
+        width: min(500px, 90%);
+        bottom: 18px;
+        border: 1px solid rgba(167, 139, 250, 0.25);
+        border-radius: 20px;
+        padding-bottom: 10px;
+    }
+}
+/* FINORA PROFILE DESIGN */
+
+.profile-section {
+    min-height: 65vh;
+    padding: 35px 20px;
+    text-align: center;
+    animation: profileEnter 0.5s ease;
+}
+
+.profile-section h2 {
+    font-size: 28px;
+    color: #ffffff;
+    margin-bottom: 8px;
+}
+
+.profile-section > p {
+    color: #aaa9c5;
+    margin-bottom: 35px;
+}
+
+.profile-card {
+    max-width: 420px;
+    margin: 0 auto;
+    padding: 35px 25px;
+    background: linear-gradient(
+        145deg,
+        rgba(110, 75, 190, 0.25),
+        rgba(30, 25, 55, 0.85)
+    );
+    border: 1px solid rgba(180, 150, 255, 0.25);
+    border-radius: 24px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+}
+
+.profile-avatar {
+    width: 85px;
+    height: 85px;
+    margin: 0 auto 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 42px;
+    background: linear-gradient(135deg, #9061ed, #5434a8);
+    border-radius: 50%;
+    box-shadow: 0 8px 25px rgba(130, 85, 230, 0.35);
+}
+
+.profile-card h3 {
+    color: white;
+    font-size: 21px;
+    margin-bottom: 15px;
+}
+
+#profileEmail {
+    color: #c7b5ff;
+    font-size: 15px;
+    overflow-wrap: anywhere;
+    margin-bottom: 28px;
+}
+
+.profile-card .logout-btn {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid rgba(255, 100, 120, 0.4);
+    border-radius: 12px;
+    background: rgba(255, 75, 100, 0.12);
+    color: #ff7185;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.profile-card .logout-btn:hover {
+    background: #e94d68;
+    color: white;
+    transform: translateY(-2px);
+}
+
+@keyframes profileEnter {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+/* =================================
+   FINORA - PREMIUM LOGIN REDESIGN
+================================= */
+
+#loginPage.login-container {
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 18px;
+    box-sizing: border-box;
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 15% 20%, rgba(112, 67, 220, 0.22), transparent 35%),
+        radial-gradient(circle at 85% 80%, rgba(75, 45, 160, 0.2), transparent 35%),
+        #090817;
+}
+
+/* Background glow */
+#loginPage.login-container::before,
+#loginPage.login-container::after {
+    content: "";
+    position: absolute;
+    width: 280px;
+    height: 280px;
+    border-radius: 50%;
+    filter: blur(90px);
+    opacity: 0.35;
+    pointer-events: none;
+    animation: finoraGlow 7s ease-in-out infinite alternate;
+}
+
+#loginPage.login-container::before {
+    background: #8249ed;
+    top: 5%;
+    left: -100px;
+}
+
+#loginPage.login-container::after {
+    background: #4931a8;
+    bottom: 0;
+    right: -100px;
+    animation-delay: 2s;
+}
+
+/* Login card */
+#loginPage .login-box {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 420px;
+    padding: 42px 32px;
+    box-sizing: border-box;
+    text-align: center;
+    border-radius: 26px;
+    background: rgba(24, 20, 45, 0.78);
+    border: 1px solid rgba(174, 137, 255, 0.25);
+    box-shadow: 0 20px 65px rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(18px);
+    animation: finoraCardEnter 0.9s ease both;
+}
+
+/* FINORA logo */
+#loginPage .login-box h1 {
+    text-align: center;
+    font-size: 43px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    margin: 0 0 8px;
+    color: #ffffff;
+    text-shadow: 0 0 22px rgba(165, 112, 255, 0.65);
+    animation: finoraLogoGlow 3s ease-in-out infinite alternate;
+}
+
+#loginPage .login-box .subtitle {
+    text-align: center;
+    color: #bcb0d9;
+    margin-bottom: 35px;
+    font-size: 14px;
+}
+
+/* Welcome text */
+#loginPage .login-box h2 {
+    color: #ffffff;
+    font-size: 25px;
+    margin-bottom: 8px;
+}
+
+#loginPage .login-box p {
+    color: #aaa1c4;
+}
+
+/* Login form */
+#loginPage #loginForm {
+    margin-top: 28px;
+}
+
+#loginPage #loginForm input {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    margin-bottom: 17px;
+    padding: 16px;
+    border-radius: 13px;
+    border: 1px solid rgba(170, 135, 240, 0.3);
+    outline: none;
+    background: rgba(10, 8, 25, 0.75);
+    color: white;
+    font-size: 15px;
+    transition: 0.3s ease;
+}
+
+#loginPage #loginForm input:focus {
+    border-color: #a77aff;
+    box-shadow: 0 0 17px rgba(143, 91, 240, 0.25);
+    transform: translateY(-2px);
+}
+
+/* Login button */
+#loginPage #loginForm button[type="submit"] {
+    width: 100%;
+    padding: 15px;
+    margin-top: 8px;
+    border: none;
+    border-radius: 13px;
+    background: linear-gradient(120deg, #9561ef, #7044d2);
+    color: white;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 8px 25px rgba(126, 77, 220, 0.3);
+    transition: 0.3s ease;
+}
+
+#loginPage #loginForm button[type="submit"]:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(146, 91, 245, 0.45);
+    filter: brightness(1.12);
+}
+
+/* Forgot password and signup */
+#loginPage .forgot-text,
+#loginPage .switch-text {
+    text-align: center;
+    margin-top: 20px;
+    color: #aaa1c4;
+}
+
+#loginPage .forgot-text button,
+#loginPage .switch-text button {
+    color: #bd9aff;
+    transition: 0.3s ease;
+}
+
+#loginPage .forgot-text button:hover,
+#loginPage .switch-text button:hover {
+    color: white;
+    text-shadow: 0 0 10px #a77aff;
+}
+
+/* Animations */
+@keyframes finoraCardEnter {
+    from {
+        opacity: 0;
+        transform: translateY(30px) scale(0.97);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes finoraLogoGlow {
+    from {
+        text-shadow: 0 0 10px rgba(165, 112, 255, 0.35);
+    }
+    to {
+        text-shadow: 0 0 28px rgba(165, 112, 255, 0.9);
+    }
+}
+
+@keyframes finoraGlow {
+    from {
+        transform: translate(0, 0);
+    }
+    to {
+        transform: translate(35px, 25px);
+    }
+}
+
+/* Mobile responsive */
+@media (max-width: 480px) {
+    #loginPage .login-box {
+        padding: 35px 23px;
+    }
+
+    #loginPage .login-box h1 {
+        font-size: 37px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #loginPage *,
+    #loginPage::before,
+    #loginPage::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+/* FINORA FLOATING GLASS BUBBLES */
+
+#loginPage {
+    isolation: isolate;
+}
+
+#loginPage .login-bubbles {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+#loginPage .login-bubbles span {
+    position: absolute;
+    bottom: -120px;
+    left: var(--left);
+    width: var(--size);
+    height: var(--size);
+    border-radius: 50%;
+    border: 1px solid rgba(205, 180, 255, 0.35);
+    background: radial-gradient(
+        circle at 30% 25%,
+        rgba(255,255,255,0.28),
+        rgba(145,95,230,0.08) 55%,
+        rgba(120,80,220,0.02)
+    );
+    box-shadow:
+        inset 0 0 15px rgba(180,140,255,0.12),
+        0 0 18px rgba(145,95,255,0.12);
+    animation: bubbleFloat var(--duration) linear infinite;
+    animation-delay: var(--delay);
+}
+
+#loginPage .login-bubbles span:nth-child(1) {
+    --left: 8%;
+    --size: 35px;
+    --duration: 12s;
+    --delay: 0s;
+}
+
+#loginPage .login-bubbles span:nth-child(2) {
+    --left: 20%;
+    --size: 18px;
+    --duration: 9s;
+    --delay: 3s;
+}
+
+#loginPage .login-bubbles span:nth-child(3) {
+    --left: 32%;
+    --size: 55px;
+    --duration: 16s;
+    --delay: 1s;
+}
+
+#loginPage .login-bubbles span:nth-child(4) {
+    --left: 45%;
+    --size: 25px;
+    --duration: 11s;
+    --delay: 5s;
+}
+
+#loginPage .login-bubbles span:nth-child(5) {
+    --left: 58%;
+    --size: 42px;
+    --duration: 14s;
+    --delay: 2s;
+}
+
+#loginPage .login-bubbles span:nth-child(6) {
+    --left: 70%;
+    --size: 20px;
+    --duration: 10s;
+    --delay: 4s;
+}
+
+#loginPage .login-bubbles span:nth-child(7) {
+    --left: 82%;
+    --size: 60px;
+    --duration: 17s;
+    --delay: 0s;
+}
+
+#loginPage .login-bubbles span:nth-child(8) {
+    --left: 92%;
+    --size: 28px;
+    --duration: 13s;
+    --delay: 6s;
+}
+
+#loginPage .login-bubbles span:nth-child(9) {
+    --left: 38%;
+    --size: 15px;
+    --duration: 8s;
+    --delay: 2s;
+}
+
+#loginPage .login-bubbles span:nth-child(10) {
+    --left: 65%;
+    --size: 32px;
+    --duration: 15s;
+    --delay: 7s;
+}
+
+@keyframes bubbleFloat {
+    0% {
+        transform: translate3d(0, 0, 0) scale(0.7);
+        opacity: 0;
+    }
+    15% {
+        opacity: 0.7;
+    }
+    50% {
+        transform: translate3d(35px, -50vh, 0) scale(1);
+    }
+    85% {
+        opacity: 0.5;
+    }
+    100% {
+        transform: translate3d(-25px, -110vh, 0) scale(1.15);
+        opacity: 0;
+    }
+}
+/* ==================================
+   FINORA COLORFUL GLASSMORPHISM
+================================== */
+
+/* Rich colorful background */
+#loginPage.login-container {
+    background:
+        radial-gradient(ellipse at 15% 20%, rgba(0, 180, 255, 0.22), transparent 38%),
+        radial-gradient(ellipse at 85% 25%, rgba(180, 65, 255, 0.25), transparent 38%),
+        radial-gradient(ellipse at 50% 90%, rgba(255, 65, 145, 0.20), transparent 42%),
+        linear-gradient(135deg, #08091b, #15102d, #080817);
+}
+
+/* Stronger glass card */
+#loginPage .login-box {
+    background: rgba(22, 18, 48, 0.48);
+    backdrop-filter: blur(28px);
+    -webkit-backdrop-filter: blur(28px);
+    border: 1px solid rgba(220, 205, 255, 0.22);
+    box-shadow:
+        0 20px 70px rgba(0, 0, 0, 0.45),
+        inset 0 1px 1px rgba(255, 255, 255, 0.12);
+}
+
+/* Colorful bubbles */
+#loginPage .login-bubbles span {
+    opacity: 0;
+    border-width: 1.5px;
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
+}
+
+/* BLUE */
+#loginPage .login-bubbles span:nth-child(1),
+#loginPage .login-bubbles span:nth-child(6) {
+    background: radial-gradient(circle at 30% 25%,
+        rgba(255,255,255,0.65),
+        rgba(0,180,255,0.35),
+        rgba(0,100,255,0.08));
+    border-color: rgba(90,200,255,0.75);
+    box-shadow: 0 0 25px rgba(0,170,255,0.45);
+}
+
+/* PURPLE */
+#loginPage .login-bubbles span:nth-child(2),
+#loginPage .login-bubbles span:nth-child(7) {
+    background: radial-gradient(circle at 30% 25%,
+        rgba(255,255,255,0.6),
+        rgba(170,90,255,0.4),
+        rgba(100,40,220,0.08));
+    border-color: rgba(190,140,255,0.8);
+    box-shadow: 0 0 25px rgba(160,90,255,0.5);
+}
+
+/* PINK */
+#loginPage .login-bubbles span:nth-child(3),
+#loginPage .login-bubbles span:nth-child(8) {
+    background: radial-gradient(circle at 30% 25%,
+        rgba(255,255,255,0.65),
+        rgba(255,90,170,0.38),
+        rgba(220,40,120,0.08));
+    border-color: rgba(255,140,195,0.8);
+    box-shadow: 0 0 25px rgba(255,70,160,0.5);
+}
+
+/* CYAN */
+#loginPage .login-bubbles span:nth-child(4),
+#loginPage .login-bubbles span:nth-child(9) {
+    background: radial-gradient(circle at 30% 25%,
+        rgba(255,255,255,0.7),
+        rgba(0,230,210,0.35),
+        rgba(0,150,140,0.08));
+    border-color: rgba(100,255,235,0.8);
+    box-shadow: 0 0 25px rgba(0,230,210,0.45);
+}
+
+/* GOLD */
+#loginPage .login-bubbles span:nth-child(5),
+#loginPage .login-bubbles span:nth-child(10) {
+    background: radial-gradient(circle at 30% 25%,
+        rgba(255,255,255,0.7),
+        rgba(255,190,65,0.38),
+        rgba(230,130,20,0.08));
+    border-color: rgba(255,210,120,0.8);
+    box-shadow: 0 0 25px rgba(255,180,60,0.45);
+}
+
+/* Faster floating motion */
+#loginPage .login-bubbles span:nth-child(1) {
+    --duration: 8s;
+}
+#loginPage .login-bubbles span:nth-child(2) {
+    --duration: 6s;
+}
+#loginPage .login-bubbles span:nth-child(3) {
+    --duration: 10s;
+}
+#loginPage .login-bubbles span:nth-child(4) {
+    --duration: 7s;
+}
+#loginPage .login-bubbles span:nth-child(5) {
+    --duration: 9s;
+}
+#loginPage .login-bubbles span:nth-child(6) {
+    --duration: 6.5s;
+}
+#loginPage .login-bubbles span:nth-child(7) {
+    --duration: 11s;
+}
+#loginPage .login-bubbles span:nth-child(8) {
+    --duration: 7.5s;
+}
+#loginPage .login-bubbles span:nth-child(9) {
+    --duration: 5.5s;
+}
+#loginPage .login-bubbles span:nth-child(10) {
+    --duration: 8.5s;
+}
+
+@keyframes bubbleFloat {
+    0% {
+        transform: translate3d(0, 0, 0) scale(0.65);
+        opacity: 0;
+    }
+    15% {
+        opacity: 0.9;
+    }
+    50% {
+        transform: translate3d(55px, -50vh, 0) scale(1.15);
+        opacity: 0.8;
+    }
+    85% {
+        opacity: 0.65;
+    }
+    100% {
+        transform: translate3d(-35px, -110vh, 0) scale(1.3);
+        opacity: 0;
+    }
+}
+#loginPage .login-bubbles span {
+  animation-delay:0s !important;
+  animation-duration:7s;
+  opacity:0;
+}
+/* FINORA FLOATING MONEY ANIMATION */
+
+#loginPage {
+    position: relative;
+    overflow: hidden;
+}
+
+.money-animation {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+#loginPage .login-box {
+    position: relative;
+    z-index: 2;
+}
+
+.money-coin {
+    position: absolute;
+    bottom: -80px;
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    font-size: 25px;
+    font-weight: bold;
+    animation: moneyFloat 9s linear infinite;
+    opacity: 0;
+}
+
+.coin1, .coin5 {
+    color: #fff1a8;
+    background: linear-gradient(135deg, #f8d66d, #b8860b);
+    box-shadow: 0 0 22px #f5c54288;
+}
+
+.coin2, .coin6 {
+    color: white;
+    background: linear-gradient(135deg, #c9a7ff, #7442bd);
+    box-shadow: 0 0 22px #a66cff88;
+}
+
+.coin3, .coin7 {
+    color: white;
+    background: linear-gradient(135deg, #e8edf5, #7d8798);
+    box-shadow: 0 0 22px #cbd5e188;
+}
+
+.coin4, .coin8 {
+    color: #fff5cc;
+    background: linear-gradient(135deg, #ffb75e, #d97706);
+    box-shadow: 0 0 22px #ffae4288;
+}
+
+.coin1 { left: 8%; animation-delay: -1s; }
+.coin2 { left: 22%; animation-delay: -5s; }
+.coin3 { left: 38%; animation-delay: -3s; }
+.coin4 { left: 55%; animation-delay: -7s; }
+.coin5 { left: 70%; animation-delay: -2s; }
+.coin6 { left: 85%; animation-delay: -6s; }
+.coin7 { left: 48%; animation-delay: -4s; }
+.coin8 { left: 94%; animation-delay: -8s; }
+
+@keyframes moneyFloat {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+
+    15% {
+        opacity: 0.9;
+    }
+
+    85% {
+        opacity: 0.8;
+    }
+
+    100% {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+/* =================================
+   FINORA SIGNUP PREMIUM DESIGN
+================================= */
+
+#signupPage.login-container {
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 18px;
+    box-sizing: border-box;
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+
+    background:
+        radial-gradient(ellipse at 15% 20%, rgba(0,180,255,0.20), transparent 38%),
+        radial-gradient(ellipse at 85% 25%, rgba(180,65,255,0.25), transparent 38%),
+        radial-gradient(ellipse at 50% 90%, rgba(255,65,145,0.18), transparent 42%),
+        linear-gradient(135deg, #08091b, #15102d, #080817);
+}
+
+/* Signup card */
+#signupPage .login-box {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 420px;
+    padding: 42px 32px;
+    box-sizing: border-box;
+    text-align: center;
+
+    background: rgba(22,18,48,0.48);
+    backdrop-filter: blur(28px);
+    -webkit-backdrop-filter: blur(28px);
+
+    border: 1px solid rgba(220,205,255,0.22);
+    border-radius: 26px;
+
+    box-shadow:
+        0 20px 70px rgba(0,0,0,0.45),
+        inset 0 1px 1px rgba(255,255,255,0.12);
+
+    animation: signupCardEnter 0.9s ease both;
+}
+
+/* Center FINORA */
+#signupPage .login-box h1 {
+    text-align: center;
+    font-size: 43px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    color: white;
+    margin: 0 0 8px;
+    text-shadow: 0 0 25px rgba(165,112,255,0.8);
+    animation: finoraLogoGlow 3s ease-in-out infinite alternate;
+}
+
+#signupPage .subtitle {
+    text-align: center;
+    color: #bcb0d9;
+    margin-bottom: 30px;
+}
+
+#signupPage .login-box h2 {
+    text-align: center;
+    color: white;
+    font-size: 25px;
+    margin-bottom: 8px;
+}
+
+#signupPage .login-box p {
+    color: #aaa1c4;
+}
+
+/* Signup form */
+#signupPage #signupForm input,
+#signupPage #signup-form input {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    margin: 16px 0;
+    padding: 16px;
+    border-radius: 13px;
+    border: 1px solid rgba(170,135,240,0.3);
+    outline: none;
+    background: rgba(10,8,25,0.75);
+    color: white;
+    font-size: 15px;
+    transition: 0.3s ease;
+}
+
+#signupPage #signupForm input:focus,
+#signupPage #signup-form input:focus {
+    border-color: #a77aff;
+    box-shadow: 0 0 17px rgba(143,91,240,0.3);
+    transform: translateY(-2px);
+}
+
+/* Create account button */
+#signupPage #signupForm button[type="submit"],
+#signupPage #signup-form button[type="submit"] {
+    width: 100%;
+    padding: 15px;
+    margin-top: 10px;
+    border: none;
+    border-radius: 13px;
+    background: linear-gradient(120deg,#9561ef,#7044d2);
+    color: white;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 8px 25px rgba(126,77,220,0.3);
+    transition: 0.3s ease;
+}
+
+#signupPage #signupForm button[type="submit"]:hover,
+#signupPage #signup-form button[type="submit"]:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(146,91,245,0.5);
+    filter: brightness(1.12);
+}
+
+/* Switch to login */
+#signupPage .switch-text {
+    text-align: center;
+    margin-top: 22px;
+    color: #aaa1c4;
+}
+
+#signupPage .switch-text button {
+    color: #bd9aff;
+    transition: 0.3s ease;
+}
+
+#signupPage .switch-text button:hover {
+    color: white;
+    text-shadow: 0 0 10px #a77aff;
+}
+
+/* Animation */
+@keyframes signupCardEnter {
+    from {
+        opacity: 0;
+        transform: translateY(30px) scale(0.97);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Mobile */
+@media(max-width:480px) {
+    #signupPage .login-box {
+        padding: 35px 23px;
+    }
+
+    #signupPage .login-box h1 {
+        font-size: 37px;
+    }
+}
+/* =====================================
+   FINORA - BOTTOM NAVIGATION FIX
+===================================== */
+
+#dashboardPage > #bottomNavigation {
+    position: static !important;
+    display: flex;
+    width: 100%;
+    max-width: 100%;
+    margin: 30px 0 0;
+    left: auto;
+    right: auto;
+    top: auto;
+    bottom: auto;
+    transform: none;
+    z-index: 1;
+    box-sizing: border-box;
+    flex-shrink: 0;
+}
+/* =====================================
+   FINORA - PREMIUM PROFILE DESIGN
+===================================== */
+
+.profile-section {
+    padding: 25px 18px;
+    animation: profileEnter 0.6s ease;
+}
+
+.profile-header {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.profile-header h2 {
+    color: #ffffff;
+    font-size: 27px;
+    margin-bottom: 8px;
+}
+
+.profile-header p {
+    color: #aaa5c5;
+    font-size: 14px;
+}
+
+.profile-card {
+    max-width: 430px;
+    margin: 0 auto;
+    padding: 35px 22px;
+    text-align: center;
+    border-radius: 25px;
+    background: linear-gradient(
+        145deg,
+        rgba(45, 35, 80, 0.85),
+        rgba(20, 20, 42, 0.95)
+    );
+    border: 1px solid rgba(180, 140, 255, 0.25);
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(15px);
+}
+
+.profile-avatar {
+    width: 100px;
+    height: 100px;
+    margin: 0 auto 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #a855f7, #6366f1);
+    border: 4px solid rgba(255, 255, 255, 0.15);
+    box-shadow: 0 0 30px rgba(168, 85, 247, 0.4);
+}
+
+.profile-avatar span {
+    color: white;
+    font-size: 38px;
+    font-weight: 800;
+}
+
+.profile-card > h2 {
+    color: #ffffff;
+    font-size: 23px;
+    margin-bottom: 8px;
+}
+
+.profile-card > p {
+    color: #b9b1d2;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.profile-divider {
+    height: 1px;
+    background: rgba(255, 255, 255, 0.12);
+    margin: 25px 0;
+}
+
+.profile-info {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    text-align: left;
+}
+
+.profile-info-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    border-radius: 13px;
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.profile-info-item span {
+    color: #aaa5c5;
+    font-size: 13px;
+}
+
+.profile-info-item strong {
+    color: #c4a5ff;
+    font-size: 14px;
+}
+
+.profile-card .logout-btn {
+    width: 100%;
+    margin-top: 28px;
+    padding: 15px;
+    border: none;
+    border-radius: 13px;
+    color: white;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    background: linear-gradient(135deg, #ef4444, #be123c);
+    box-shadow: 0 6px 20px rgba(239, 68, 68, 0.2);
+    transition: 0.3s ease;
+}
+
+.profile-card .logout-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(239, 68, 68, 0.35);
+}
+
+@keyframes profileEnter {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 480px) {
+    .profile-section {
+        padding: 20px 12px;
+    }
+
+    .profile-card {
+        padding: 30px 18px;
+    }
+}

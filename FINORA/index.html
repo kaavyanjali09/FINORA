@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Finora - Personal Finance Dashboard</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Supabase -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- PDF Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.umd.min.js"></script>
+
+</head>
+
+<body>
+
+    <!-- =========================
+         LOGIN PAGE
+    ========================== -->
+
+    <div id="loginPage" class="login-container">
+
+       <div class="money-animation">
+    <span class="money-coin coin1">₹</span>
+    <span class="money-coin coin2">₹</span>
+    <span class="money-coin coin3">₹</span>
+    <span class="money-coin coin4">₹</span>
+    <span class="money-coin coin5">₹</span>
+    <span class="money-coin coin6">₹</span>
+    <span class="money-coin coin7">₹</span>
+    <span class="money-coin coin8">₹</span>
+</div>
+        <div class="login-box">
+
+            <h1>Finora</h1>
+            <p class="subtitle">Manage your money smartly</p>
+
+            <h2>Welcome Back</h2>
+            <p>Login to continue</p>
+
+            <form id="loginForm">
+
+                <input
+                    type="email"
+                    id="loginEmail"
+                    placeholder="Email Address"
+                    required
+                >
+
+                <input
+                    type="password"
+                    id="loginPassword"
+                    placeholder="Password"
+                    required
+                >
+
+                <button type="submit">Login</button>
+
+            </form>
+
+            <p class="forgot-text">
+                <button type="button" onclick="forgotPassword()">
+                    Forgot Password?
+                </button>
+            </p>
+
+            <p class="switch-text">
+                Don't have an account?
+                <a href="#" onclick="showSignup(); return false;">Sign Up</a>
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================
+         SIGNUP PAGE
+    ========================== -->
+
+    <div id="signupPage" class="login-container" style="display:none;">
+<div class="money-animation">
+    <span class="money-coin coin1">₹</span>
+    <span class="money-coin coin2">₹</span>
+    <span class="money-coin coin3">₹</span>
+    <span class="money-coin coin4">₹</span>
+    <span class="money-coin coin5">₹</span>
+    <span class="money-coin coin6">₹</span>
+    <span class="money-coin coin7">₹</span>
+    <span class="money-coin coin8">₹</span>
+</div>
+        <div class="login-box">
+
+            <h1>Finora</h1>
+            <p class="subtitle">Start managing your expenses</p>
+
+            <h2>Create Account</h2>
+            <p>Sign up to get started</p>
+
+            <form id="signupForm">
+
+                <input
+                    type="text"
+                    id="signupName"
+                    placeholder="Full Name"
+                    required
+                >
+
+                <input
+                    type="email"
+                    id="signupEmail"
+                    placeholder="Email Address"
+                    required
+                >
+
+                <input
+                    type="password"
+                    id="signupPassword"
+                    placeholder="Password"
+                    required
+                >
+
+                <button type="submit">Create Account</button>
+
+            </form>
+
+            <p class="switch-text">
+                Already have an account?
+                <a href="#" onclick="showLogin(); return false;">Login</a>
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================
+         DASHBOARD PAGE
+    ========================== -->
+
+    <div id="dashboardPage" style="display:none;">
+
+        <!-- HEADER -->
+
+        <div class="dashboard-header">
+
+            <div>
+                <h1>Finora</h1>
+                <p>Your Personal Finance Dashboard</p>
+            </div>
+
+            <button class="logout-btn" onclick="logout()">
+                Logout
+            </button>
+
+        </div>
+
+
+        <main class="dashboard-content">
+
+            <!-- WELCOME -->
+
+            <section class="welcome-section">
+
+                <h2>Welcome Back!</h2>
+                <p>Here's your financial overview.</p>
+
+            </section>
+
+
+            <!-- SUMMARY CARDS -->
+
+            <section class="dashboard-cards">
+
+                <div class="card balance-card">
+
+                    <div class="card-icon">💰</div>
+
+                    <h3>Total Balance</h3>
+
+                    <h2 id="totalBalance">₹0.00</h2>
+
+                </div>
+
+
+                <div class="card income-card">
+
+                    <div class="card-icon">📈</div>
+
+                    <h3>Total Income</h3>
+
+                    <h2 id="totalIncome">₹0.00</h2>
+
+                </div>
+
+
+                <div class="card expense-card">
+
+                    <div class="card-icon">📉</div>
+
+                    <h3>Total Expenses</h3>
+
+                    <h2 id="totalExpense">₹0.00</h2>
+
+                </div>
+
+            </section>
+
+
+            <!-- CHARTS -->
+
+            <section class="chart-section">
+
+                <div class="chart-box">
+
+                    <h2>Monthly Overview</h2>
+                    <p>Income and expenses</p>
+
+                    <canvas id="monthlyChart"></canvas>
+
+                </div>
+
+
+                <div class="chart-box">
+
+                    <h2>Category-wise Expenses</h2>
+                    <p>Your spending breakdown</p>
+
+                    <canvas id="categoryChart"></canvas>
+
+                </div>
+
+            </section>
+
+
+            <!-- TRANSACTIONS -->
+
+            <section class="transactions-section">
+
+                <div class="transaction-header">
+
+                    <div>
+                        <h2>Recent Transactions</h2>
+                        <p>Manage your income and expenses</p>
+                    </div>
+
+                    <button
+                        class="add-btn"
+                        onclick="openTransactionForm()"
+                    >
+                        + Add Transaction
+                    </button>
+
+                </div>
+
+
+                <!-- ADD FORM -->
+
+                <form id="addTransactionForm" style="display:none;">
+
+                    <h3>Add New Transaction</h3>
+
+                    <input
+                        type="text"
+                        id="description"
+                        placeholder="Description"
+                        required
+                    >
+
+                    <input
+                        type="number"
+                        id="amount"
+                        placeholder="Amount"
+                        min="0.01"
+                        step="0.01"
+                        required
+                    >
+
+                    <select id="type" required>
+
+                        <option value="">Select Type</option>
+                        <option value="income">Income</option>
+                        <option value="expense">Expense</option>
+
+                    </select>
+
+
+                    <select id="category" required>
+
+                        <option value="">Select Category</option>
+                        <option value="Food">Food</option>
+                        <option value="Shopping">Shopping</option>
+                        <option value="Travel">Travel</option>
+                        <option value="Bills">Bills</option>
+                        <option value="Education">Education</option>
+                        <option value="Health">Health</option>
+                        <option value="Entertainment">Entertainment</option>
+                        <option value="Salary">Salary</option>
+                        <option value="Other">Other</option>
+
+                    </select>
+
+
+                    <input
+                        type="date"
+                        id="date"
+                        required
+                    >
+
+                    <button type="submit">Save Transaction</button>
+
+                    <button
+                        type="button"
+                        onclick="openTransactionForm()"
+                    >
+                        Cancel
+                    </button>
+
+                </form>
+
+
+                <!-- EDIT FORM -->
+
+                <form id="editTransactionForm" style="display:none;">
+
+                    <h3>Edit Transaction</h3>
+
+                    <input type="hidden" id="editId">
+
+                    <input
+                        type="text"
+                        id="editDescription"
+                        placeholder="Description"
+                        required
+                    >
+
+                    <input
+                        type="number"
+                        id="editAmount"
+                        placeholder="Amount"
+                        min="0.01"
+                        step="0.01"
+                        required
+                    >
+
+                    <select id="editType" required>
+
+                        <option value="income">Income</option>
+                        <option value="expense">Expense</option>
+
+                    </select>
+
+
+                    <select id="editCategory" required>
+
+                        <option value="Food">Food</option>
+                        <option value="Shopping">Shopping</option>
+                        <option value="Travel">Travel</option>
+                        <option value="Bills">Bills</option>
+                        <option value="Education">Education</option>
+                        <option value="Health">Health</option>
+                        <option value="Entertainment">Entertainment</option>
+                        <option value="Salary">Salary</option>
+                        <option value="Other">Other</option>
+
+                    </select>
+
+
+                    <input
+                        type="date"
+                        id="editDate"
+                        required
+                    >
+
+                    <button type="submit">Update Transaction</button>
+
+                    <button
+                        type="button"
+                        onclick="closeEditForm()"
+                    >
+                        Cancel
+                    </button>
+
+                </form>
+
+
+                <!-- TRANSACTION LIST -->
+
+                <div id="transactionList">
+
+                    <div class="empty-state">
+                        <p>No transactions yet.</p>
+                        <p>Add your first transaction!</p>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- =========================
+                 FINANCIAL REPORTS
+            ========================== -->
+
+            <section class="reports-section">
+
+                <div class="reports-header">
+
+                    <div>
+                        <h2>Financial Reports</h2>
+                        <p>Track your financial performance</p>
+                    </div>
+
+                </div>
+
+
+                <!-- REPORT FILTER -->
+
+                <div class="report-filter">
+
+                    <div>
+
+                        <label for="reportMonth">
+                            Select Month
+                        </label>
+
+                        <select id="reportMonth">
+
+                            <option value="0">January</option>
+                            <option value="1">February</option>
+                            <option value="2">March</option>
+                            <option value="3">April</option>
+                            <option value="4">May</option>
+                            <option value="5">June</option>
+                            <option value="6">July</option>
+                            <option value="7">August</option>
+                            <option value="8">September</option>
+                            <option value="9">October</option>
+                            <option value="10">November</option>
+                            <option value="11">December</option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div>
+
+                        <label for="reportYear">
+                            Select Year
+                        </label>
+
+                        <select id="reportYear"></select>
+
+                    </div>
+
+
+                    <button
+                        type="button"
+                        onclick="generateReport()"
+                    >
+                        Generate Report
+                    </button>
+
+
+                    <button
+                        type="button"
+                        onclick="downloadReportPDF()"
+                    >
+                        Download PDF
+                    </button>
+
+                </div>
+
+
+                <!-- REPORT RESULT -->
+
+                <div id="reportResult">
+
+                    <!-- REPORT CARDS -->
+
+                    <div class="report-cards">
+
+                        <div class="card">
+
+                            <h3>Total Income</h3>
+
+                            <h2 id="reportIncome">₹0.00</h2>
+
+                        </div>
+
+
+                        <div class="card">
+
+                            <h3>Total Expenses</h3>
+
+                            <h2 id="reportExpense">₹0.00</h2>
+
+                        </div>
+
+
+                        <div class="card">
+
+                            <h3>Remaining Balance</h3>
+
+                            <h2 id="reportBalance">₹0.00</h2>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- CATEGORY REPORT -->
+
+                    <div class="report-category">
+
+                        <h3>Category-wise Expenses</h3>
+
+                        <div id="reportCategoryList">
+
+                            <p>
+                                Select a month and generate your report.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- TRANSACTION REPORT -->
+
+                    <div class="report-transactions">
+
+                        <h3>Transaction Details</h3>
+
+                        <div id="reportTransactionList">
+
+                            <p>No report generated yet.</p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- =========================
+                 PROFILE SECTION
+            ========================== -->
+
+           <section id="profileSection" class="profile-section" style="display:none;">
+
+    <div class="profile-header">
+        <h2>My Profile</h2>
+        <p>Manage your Finora account</p>
+    </div>
+
+    <div class="profile-card">
+
+        <div class="profile-avatar">
+            <span id="profileInitial">F</span>
+        </div>
+
+        <h2 id="profileName">Loading name...</h2>
+        <p id="profileEmail">Loading email...</p>
+
+        <div class="profile-divider"></div>
+
+        <div class="profile-info">
+            <div class="profile-info-item">
+                <span>Account Status</span>
+                <strong>Active</strong>
+            </div>
+
+            <div class="profile-info-item">
+                <span>Platform</span>
+                <strong>Finora</strong>
+            </div>
+        </div>
+
+        <button class="logout-btn" onclick="logout()">
+            Logout
+        </button>
+
+    </div>
+
+</section>
+
+
+        </main>
+
+
+        <!-- =========================
+             BOTTOM NAVIGATION
+        ========================== -->
+
+        <nav class="bottom-nav" id="bottomNavigation">
+
+            <button
+                class="nav-item active"
+                onclick="navigateDashboard('home', this)"
+            >
+                <span class="nav-icon">⌂</span>
+                <span>Home</span>
+            </button>
+
+
+            <button
+                class="nav-item"
+                onclick="navigateDashboard('transactions', this)"
+            >
+                <span class="nav-icon">⇄</span>
+                <span>Transactions</span>
+            </button>
+
+
+            <button
+                class="nav-item"
+                onclick="navigateDashboard('reports', this)"
+            >
+                <span class="nav-icon">▤</span>
+                <span>Reports</span>
+            </button>
+
+
+            <button
+                class="nav-item"
+                type="button"
+                onclick="navigateDashboard('profile', this)"
+            >
+                <span class="nav-icon">♙</span>
+                <span>Profile</span>
+            </button>
+
+        </nav>
+
+    </div>
+
+
+    <!-- =========================
+         MAIN JAVASCRIPT
+    ========================== -->
+
+    <script src="script.js"></script>
+
+</body>
+</html>
